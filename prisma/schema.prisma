@@ -1,0 +1,93 @@
+// Prisma Schema — Plataforma de Ideias × Editais
+// Banco: SQLite (dev)
+// Observações de compatibilidade com SQLite:
+// - Json não é suportado pelo conector SQLite: requisitos e pontosAConfirmar
+//   são armazenados como String (texto JSON) e serializados/deserializados
+//   na camada de aplicação.
+// - Enum não é suportado pelo conector SQLite: status é armazenado como String
+//   (valores válidos: ABERTO, ENCERRADO, SEM_PRAZO), validado em código/Zod.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Edital {
+  id           Int      @id @unique
+  orgao        String
+  titulo       String
+  link         String
+  prazoTexto   String
+  prazoFim     DateTime?
+  status       String
+  valorTexto   String
+  objeto       String
+  publicoAlvo  String
+  resumo       String?
+  requisitos   String // JSON serializado (vetor de strings)
+  tipoEdital   String
+  coletadoEm   DateTime
+  analisadoEm  DateTime?
+
+  match        Match[]
+}
+
+model DadosPessoais {
+  id        Int      @id @default(autoincrement())
+  ideiaId   Int      @unique
+  cpf       String?  // opcional: coletado apenas se estritamente necessário (LGPD 8.6)
+  nome      String
+  email     String
+  telefone  String
+  criadaEm  DateTime @default(now())
+
+  ideia     Ideia    @relation(fields: [ideiaId], references: [id], onDelete: Cascade)
+}
+
+model Ideia {
+  id               Int       @id @default(autoincrement())
+  tipoProponente   String
+  titulo           String
+  descricao        String
+  area             String
+  estagio          String
+  cidadeUf         String
+  consentimentoLgpd Boolean
+  criadaEm         DateTime  @default(now())
+  statusComercial  String    @default("novo")
+
+  // Dados pessoais (nome, email, telefone, cpf) armazenados em tabela separada (LGPD 8.1)
+  dadosPessoais    DadosPessoais?
+
+  match            Match[]
+}
+
+model Match {
+  id                Int       @id @default(autoincrement())
+  ideiaId           Int
+  editalId          Int
+  nota              Int
+  classificacao     String
+  justificativa     String
+  pontosAConfirmar  String // JSON serializado
+
+  ideia             Ideia      @relation(fields: [ideiaId], references: [id], onDelete: Cascade)
+  edital            Edital     @relation(fields: [editalId], references: [id], onDelete: Cascade)
+  emailEnviado      EmailEnviado?
+
+  @@unique([ideiaId, editalId])
+}
+
+model EmailEnviado {
+  id          Int      @id @default(autoincrement())
+  matchId     Int      @unique
+  assunto     String
+  corpo       String
+  enviadoEm   DateTime @default(now())
+
+  match       Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+}

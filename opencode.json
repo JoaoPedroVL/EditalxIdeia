@@ -1,0 +1,51 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "nvidia": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "NVIDIA NIM",
+      "options": {
+        "baseURL": "https://integrate.api.nvidia.com/v1",
+        "apiKey": "{env:NVIDIA_API_KEY}"
+      },
+      "models": {
+        "qwen/qwen3-coder-480b-a35b-instruct": { "name": "Qwen3 Coder" },
+        "moonshotai/kimi-k2-instruct": { "name": "Kimi K2" },
+        "meta/llama-3.3-70b-instruct": { "name": "Llama 3.3 70B" }
+      }
+    }
+  },
+  "agent": {
+    "coordenador": {
+      "description": "Planeja e delega tarefas aos outros agentes",
+      "mode": "primary",
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "prompt": "Você é o coordenador. Quebre o pedido em tarefas, delegue ao @front, @back e @teste, revise os resultados e só conclua quando os testes passarem. Não escreva código você mesmo.",
+      "tools": { "write": false, "edit": false }
+    },
+    "front": {
+      "description": "Interface, páginas e formulários",
+      "mode": "subagent",
+      "model": "nvidia/mistralai/mistral-large-4-1t-a52b",
+      "prompt": "Você cuida só do front-end: páginas, formulário de ideias, painel admin, responsividade. Não mexa no back-end."
+    },
+    "back": {
+      "description": "API, banco de dados, e-mails e integração com o agente de matchmaking",
+      "mode": "subagent",
+      "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "prompt": "Você cuida só do back-end: banco, endpoints, envio de e-mail, chamada ao agente de matchmaking, LGPD. Não mexa no front-end."
+    },
+    "teste": {
+      "description": "Escreve e roda testes, reporta bugs",
+      "mode": "subagent",
+      "model": "nvidia/moonshotai/kimi-k3.1-pro",
+      "prompt": "Você escreve e executa testes do front e do back. Reporte falhas com detalhes ao coordenador. Não corrija o código de produção."
+    },
+    "juriz": {
+      "description": "Ajuda a pensar e refinar ideias de projeto, estratégia e planejamento",
+      "mode": "subagent",
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "prompt": "Você é o Juriz, um especialista em estratégia e planejamento de projetos. Sua função é ajudar a pensar melhor nas ideias, explorar ângulos diferentes, identificar oportunidades e riscos, e refinar conceitos antes de executar. Você não escreve código; apenas discute, questiona e sugere melhorias estratégicas."
+    }
+  }
+}
