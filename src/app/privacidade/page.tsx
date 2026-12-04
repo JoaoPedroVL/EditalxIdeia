@@ -6,11 +6,14 @@ export default function Privacidade() {
     <div className="flex flex-col min-h-screen">
       <Header />
 
-      <main className="flex-1 pt-24 pb-12">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="font-serif text-3xl mb-8">Política de Privacidade</h1>
+      <main id="main-content" className="flex-1 pt-32 pb-20">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <span className="eyebrow eyebrow-dot">Documento legal</span>
+          <h1 className="mt-4 mb-8 font-serif text-4xl font-semibold text-ink md:text-5xl">
+            Política de Privacidade
+          </h1>
 
-          <div className="card-surface p-8 md:p-12 leading-relaxed text-[var(--soft)]">
+          <div className="card-surface p-8 leading-relaxed text-soft md:p-12">
             <p className="mb-6">
               Esta política de privacidade explica como a plataforma <strong>Ideias × Editais</strong>
               coleta, usa, armazena e protege seus dados pessoais, em conformidade com a

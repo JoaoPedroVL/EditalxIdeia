@@ -1,5 +1,11 @@
 import { NextResponse } from 'next/server'
 import { signAdminToken, TOKEN_COOKIE, TOKEN_TTL_SECONDS } from '@/lib/admin-token'
+import {
+  rateLimit,
+  RATE_LIMITS,
+  createRateLimitHeaders,
+  obterIP,
+} from '@/lib/rate-limiter'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -12,8 +18,20 @@ export const runtime = 'nodejs'
  * Retorna JWT no corpo da resposta e define cookie HttpOnly `editaisxideias_admin_token`.
  *
  * Corpo: { email: string, senha: string }
+ *
+ * Rate limited: 10 requisições por hora por IP.
  */
 export async function POST(req: Request): Promise<Response> {
+  // Rate limit por IP
+  const ip = obterIP(req.headers)
+  const rl = await rateLimit(ip, RATE_LIMITS.adminLogin)
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: 'Muitas tentativas. Tente novamente mais tarde.' },
+      { status: 429, headers: createRateLimitHeaders(rl) },
+    )
+  }
+
   const adminEmail = process.env.ADMIN_EMAIL
   const adminPassword = process.env.ADMIN_PASSWORD
 
@@ -58,7 +76,10 @@ export async function POST(req: Request): Promise<Response> {
       },
       {
         status: 200,
-        headers: { 'Set-Cookie': cookie },
+        headers: {
+          'Set-Cookie': cookie,
+          ...createRateLimitHeaders(rl),
+        },
       },
     )
   } catch (err: any) {

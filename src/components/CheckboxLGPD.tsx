@@ -20,18 +20,25 @@ export function CheckboxLGPD({
           checked={checked}
           onChange={(e) => onChange(e.target.checked)}
           required
-          className="w-4 h-4 mt-0.5 bg-surface border border-[var(--soft)] rounded text-[var(--cta)] focus:ring-1 focus:ring-[var(--cta)] cursor-pointer focus-visible:outline-none"
+          className="mt-0.5 h-4 w-4 cursor-pointer rounded border-line-strong accent-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)] focus-visible:outline-none"
           aria-required="true"
           aria-describedby={error ? 'lgpd-error' : undefined}
         />
         <div>
-          <label htmlFor="consentimento-lgpd" className="text-sm text-[var(--text)] leading-relaxed">
-            <span className="text-[var(--cta)] font-bold" aria-hidden="true">*</span>
+          <label
+            htmlFor="consentimento-lgpd"
+            className="text-sm leading-relaxed text-text"
+          >
+            <span className="font-bold text-error" aria-hidden="true">
+              *
+            </span>{' '}
             Declaro que li e concordo com a{' '}
-            <a href="/privacidade" className="text-[var(--primary)] hover:underline focus-visible:underline">
+            <a
+              href="/privacidade"
+              className="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:decoration-primary"
+            >
               Política de Privacidade
-            </a>
-            {' '}
+            </a>{' '}
             e autorizo o uso dos meus dados pessoais (nome, e-mail, telefone e
             CPF, se informado) para fins de matching com editais e contato pela
             equipe da plataforma, conforme a LGPD.
@@ -45,7 +52,7 @@ export function CheckboxLGPD({
   function requiredError(errorMsg: string | undefined) {
     if (!errorMsg) return null
     return (
-      <p id="lgpd-error" className="mt-1 text-xs text-[var(--cta)]" role="alert">
+      <p id="lgpd-error" className="mt-1 text-xs text-error" role="alert">
         {errorMsg}
       </p>
     )

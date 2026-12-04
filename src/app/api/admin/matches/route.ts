@@ -32,7 +32,7 @@ export const GET = comAuthAdmin(async (): Promise<Response> => {
 
     const resultado = matches.map((m) => ({
       ...m,
-      pontosAConfirmar: m.pontosAConfirmar ? JSON.parse(m.pontosAConfirmar) : [],
+      pontosAConfirmar: m.pontosAConfirmar ?? [],
     }))
 
     return NextResponse.json(resultado)

@@ -4,6 +4,7 @@ interface BotaoCTAProps {
   href?: string
   type?: 'button' | 'submit' | 'reset'
   disabled?: boolean
+  variant?: 'primary' | 'secondary'
   className?: string
   'aria-label'?: string
 }
@@ -14,20 +15,20 @@ export function BotaoCTA({
   href,
   type = 'button',
   disabled,
+  variant = 'primary',
   className,
   'aria-label': ariaLabel,
 }: BotaoCTAProps) {
-  const base =
-    'btn-cta hover:bg-[#b5541a] transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
+  const base = variant === 'secondary' ? 'btn-secondary' : 'btn-cta'
+  const disabledClass = disabled
+    ? 'opacity-50 cursor-not-allowed pointer-events-none'
+    : ''
 
   if (href) {
-    const linkClass = disabled
-      ? `${base} ${className ?? ''} opacity-50 cursor-not-allowed pointer-events-none`
-      : `${base} ${className ?? ''}`
     return (
       <a
         href={href}
-        className={linkClass}
+        className={`${base} ${disabledClass} ${className ?? ''}`}
         aria-disabled={disabled || undefined}
         aria-label={ariaLabel}
       >
@@ -41,7 +42,7 @@ export function BotaoCTA({
       onClick={onClick}
       type={type}
       disabled={disabled}
-      className={`${base} ${className ?? ''}`}
+      className={`${base} ${disabledClass} ${className ?? ''}`}
       aria-disabled={disabled || undefined}
       aria-label={ariaLabel}
     >
