@@ -117,24 +117,15 @@
 
 ---
 
-## Resumo do status geral (30/11/2026)
+## @impeccable — Revisor de design e qualidade de interface
 
-| Fase | Agente | Status |
-|------|--------|--------|
-| Fase 1 — Entrega 1 | @back | ✅ Concluída |
-| Fase 1 — Entrega 2 | @back | ✅ Concluída |
-| Fase 1 — Entrega 3 | @back | ✅ Concluída |
-| Fase 1 — Entrega 4 | @back | ⏳ Pendente |
-| Fase 2 — Front-end | @front | ⏳ Não iniciado |
-| Fase 3 — Testes | @teste | ⏳ Não iniciado |
-| Fase 4 — Coordenação final | @coordenador | ⏳ Pendente |
+| Data | Atividade | Detalhes |
+|------|-----------|----------|
+| 07/12/2026 | Skill Impeccable integrada | Criado `.opencode/skills/impeccable/SKILL.md` com 24 comandos (critique, audit, polish, etc.) e detetor de slop com 62 regras. Criado `.opencode/commands/impeccable.md` com guia de uso. |
 
-**Como rodar localmente:**
-```bash
-cd /home/joao/programas/Sites/Site-editaisXideias
-cp .env.example .env          # preencher NVIDIA_API_KEY, RESEND_API_KEY, CRON_SECRET, etc.
-npx prisma db push            # criar tabelas SQLite
-npm run dev                   # http://localhost:3000
-# Popular editais:
-curl -X POST "http://localhost:3000/api/sync?secret=$CRON_SECRET"
-```
+## @design — Sistemas de design pré-definidos
+
+| Data | Atividade | Detalhes |
+|------|-----------|----------|
+| 07/12/2026 | Skill Awesome Design Skills integrada | Criado `.opencode/skills/awesome-design-skills/SKILL.md` com referência às 67 skills do registro. Criado `.opencode/skills/index.json` com mapeamento de slugs. |
+

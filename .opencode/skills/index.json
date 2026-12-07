@@ -1,0 +1,18 @@
+{
+  "impeccable": {
+    "slug": "impeccable",
+    "name": "Impeccable",
+    "source": "https://github.com/pbakaus/impeccable",
+    "skillPath": ".opencode/skills/impeccable/SKILL.md",
+    "description": "Sistema de qualidade de design com 24 comandos (critique, audit, polish, etc.) e detetor de slop com 62 regras determinísticas.",
+    "license": "Apache 2.0"
+  },
+  "awesome-design-skills": {
+    "slug": "awesome-design-skills",
+    "name": "Awesome Design Skills",
+    "source": "https://github.com/bergside/awesome-design-skills",
+    "skillPath": ".opencode/skills/awesome-design-skills/SKILL.md",
+    "description": "Registro curado de 67 skills de design (Glassmorphism, Minimal, Material, Brutalism, etc.) para agentes de IA.",
+    "license": "MIT"
+  }
+}

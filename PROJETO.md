@@ -98,9 +98,33 @@ Todas as páginas implementadas e build bem-sucedido:
 ### Fase 4 — Coordenador
 Repassar falhas ao agente responsável, reexecutar @teste até passar tudo e entregar resumo: o que foi feito, como rodar, variáveis de ambiente e pendências.
 
-## Estratégia e Recomendações do Juriz (resumo)
+## Skills de Design (OpenCode)
 
-Veja `JURIZ.md` para a análise completa.
+O projeto utiliza skills de design externas integradas ao `.opencode/skills/`:
+
+### Impeccable (pbakaus/impeccable)
+- **Fonte:** https://github.com/pbakaus/impeccable
+- **Licença:** Apache 2.0
+- **Arquivo:** `.opencode/skills/impeccable/SKILL.md`
+- **Comando:** `.opencode/commands/impeccable.md`
+- **24 comandos:** critique, audit, polish, harden, typeset, layout, distill, colorize, bolder, quieter, animate, delight, overdrive, clarify, adapt, optimize, onboard, live, generate, shape, init, document, extract
+- **Detetor de slop:** 62 regras determinísticas para qualidade de interface
+- **Agente:** @impeccable
+
+### Awesome Design Skills (bergside/awesome-design-skills)
+- **Fonte:** https://github.com/bergside/awesome-design-skills
+- **Licença:** MIT
+- **Arquivo:** `.opencode/skills/awesome-design-skills/SKILL.md`
+- **Registro:** 67 skills de design (Glassmorphism, Minimal, Material, Brutalism, etc.)
+- **Agente:** @design
+
+### Agentes de design adicionais
+
+| Agente | Modelo | Função |
+|--------|--------|--------|
+| @impeccable | nemotron-3-ultra-550b-a55b | Revisor de design e qualidade de interface (critique, audit, polish) |
+| @design | nemotron-3-ultra-550b-a55b | Sistemas de design pré-definidos e identidade visual |
+
 
 **Ponto chave:** validar 3 deals-piloto reais (termo de intermediação assinado + retainer pago) antes de investir no front público completo. O back-end existente serve ao topo do funil (cadastro + matching + triagem); o fluxo comercial é humano (gestor de dealflow qualifica, estrutura e acompanha).
 
