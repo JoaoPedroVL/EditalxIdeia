@@ -1,6 +1,16 @@
 import { Resend } from 'resend'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+let resendInstance: Resend | null = null
+
+function getResend(): Resend {
+  if (!resendInstance) {
+    if (!process.env.RESEND_API_KEY) {
+      throw new Error('RESEND_API_KEY não configurada')
+    }
+    resendInstance = new Resend(process.env.RESEND_API_KEY)
+  }
+  return resendInstance
+}
 
 export type EmailEnvioResultado = {
   enviado: boolean
@@ -132,8 +142,9 @@ export async function enviarEmailMatch({
   })
 
   try {
+    const resend = getResend()
     const data = await resend.emails.send({
-      from: process.env.RESEND_FROM,
+      from: process.env.RESEND_FROM!,
       to: paraEmail,
       subject: assunto,
       text: corpo,

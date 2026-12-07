@@ -1,5 +1,11 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import {
+  rateLimit,
+  RATE_LIMITS,
+  createRateLimitHeaders,
+  obterIP,
+} from '@/lib/rate-limiter'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -27,6 +33,16 @@ const CAMPOS_LISTAGEM = {
 
 export async function GET(req: Request): Promise<Response> {
   try {
+    // Rate limit: 60 requisições por minuto por IP
+    const ip = obterIP(req.headers)
+    const rl = await rateLimit(ip, RATE_LIMITS.listarEditais)
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: 'Muitas tentativas. Tente novamente mais tarde.' },
+        { status: 429, headers: createRateLimitHeaders(rl) },
+      )
+    }
+
     const { searchParams } = new URL(req.url)
     const orgao = searchParams.get('orgao')
     const q = searchParams.get('q')
@@ -64,10 +80,12 @@ export async function GET(req: Request): Promise<Response> {
 
     const resultado = editais.map((e) => ({
       ...e,
-      requisitos: e.requisitos ? JSON.parse(e.requisitos) : [],
+      requisitos: e.requisitos ?? [],
     }))
 
-    return NextResponse.json(resultado)
+    return NextResponse.json(resultado, {
+      headers: createRateLimitHeaders(rl),
+    })
   } catch (err: any) {
     return NextResponse.json({ error: 'Erro ao listar editais' }, { status: 500 })
   }

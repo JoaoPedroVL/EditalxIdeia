@@ -1,34 +1,43 @@
 // Prisma Schema — Plataforma de Ideias × Editais
-// Banco: SQLite (dev)
-// Observações de compatibilidade com SQLite:
-// - Json não é suportado pelo conector SQLite: requisitos e pontosAConfirmar
-//   são armazenados como String (texto JSON) e serializados/deserializados
-//   na camada de aplicação.
-// - Enum não é suportado pelo conector SQLite: status é armazenado como String
-//   (valores válidos: ABERTO, ENCERRADO, SEM_PRAZO), validado em código/Zod.
+// Banco: PostgreSQL (produção)
+// Tipos nativos do PostgreSQL usados:
+// - Json: requisitos (Edital) e pontosAConfirmar (Match)
+// - Enum: StatusEdital (Edital.status) e Classificacao (Match.classificacao)
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
+enum StatusEdital {
+  ABERTO
+  ENCERRADO
+  SEM_PRAZO
+}
+
+enum Classificacao {
+  ALTA
+  MEDIA
+  BAIXA
+}
+
 model Edital {
-  id           Int      @id @unique
+  id           Int           @id @unique
   orgao        String
   titulo       String
   link         String
   prazoTexto   String
   prazoFim     DateTime?
-  status       String
+  status       StatusEdital
   valorTexto   String
   objeto       String
   publicoAlvo  String
   resumo       String?
-  requisitos   String // JSON serializado (vetor de strings)
+  requisitos   Json          // vetor de strings (JSON nativo)
   tipoEdital   String
   coletadoEm   DateTime
   analisadoEm  DateTime?
@@ -67,13 +76,13 @@ model Ideia {
 }
 
 model Match {
-  id                Int       @id @default(autoincrement())
+  id                Int        @id @default(autoincrement())
   ideiaId           Int
   editalId          Int
   nota              Int
-  classificacao     String
+  classificacao     Classificacao
   justificativa     String
-  pontosAConfirmar  String // JSON serializado
+  pontosAConfirmar  Json       // vetor de strings (JSON nativo)
 
   ideia             Ideia      @relation(fields: [ideiaId], references: [id], onDelete: Cascade)
   edital            Edital     @relation(fields: [editalId], references: [id], onDelete: Cascade)

@@ -1,47 +1,69 @@
 'use client'
 
+import Link from 'next/link'
 import { BotaoCTA } from './BotaoCTA'
-import { useState } from 'react'
+import { useSearchParams, useRouter } from 'next/navigation'
 
 interface FiltrosProps {
   orgaos: string[]
-  onFiltrosChange: (filtros: { orgao: string; q: string; status: string }) => void
 }
 
-export function Filtros({ orgaos, onFiltrosChange }: FiltrosProps) {
-  const [filtros, setFiltros] = useState({ orgao: '', q: '', status: '' })
+const labelClass =
+  'mb-1.5 block font-mono text-[0.65rem] font-medium uppercase tracking-[0.13em] text-soft'
+
+export function Filtros({ orgaos }: FiltrosProps) {
+  const searchParams = useSearchParams()
+  const router = useRouter()
+
+  const currentOrgao = searchParams.get('orgao') ?? ''
+  const currentQ = searchParams.get('q') ?? ''
+  const currentStatus = searchParams.get('status') ?? ''
+
+  const temFiltroAtivo = Boolean(currentOrgao || currentQ || currentStatus)
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const formData = new FormData(e.currentTarget)
+    const params = new URLSearchParams()
+
+    const orgao = formData.get('orgao') as string
+    const q = formData.get('q') as string
+    const status = formData.get('status') as string
+
+    if (orgao) params.set('orgao', orgao)
+    if (q) params.set('q', q)
+    if (status) params.set('status', status)
+
+    router.push(`/editais?${params.toString()}`)
+  }
 
   return (
-    <div className="card-surface mb-6">
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          onFiltrosChange(filtros)
-        }}
-        className="p-4"
-      >
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+    <div className="card-surface mb-10">
+      <form onSubmit={handleSubmit}>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
           <div>
-            <label className="block text-xs font-medium text-[var(--soft)] mb-1">
+            <label htmlFor="filtro-q" className={labelClass}>
               Buscar por texto
             </label>
             <input
+              id="filtro-q"
               type="text"
+              name="q"
               placeholder="Título, objeto, órgão..."
-              value={filtros.q}
-              onChange={(e) => setFiltros({ ...filtros, q: e.target.value })}
-              className="w-full px-3 py-2 bg-bg border border-[var(--soft)] rounded text-[var(--text)] focus:outline-none focus:border-[var(--cta)]"
+              defaultValue={currentQ}
+              className="field"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[var(--soft)] mb-1">
+            <label htmlFor="filtro-orgao" className={labelClass}>
               Órgão
             </label>
             <select
-              value={filtros.orgao}
-              onChange={(e) => setFiltros({ ...filtros, orgao: e.target.value })}
-              className="w-full px-3 py-2 bg-bg border border-[var(--soft)] rounded text-[var(--text)] focus:outline-none focus:border-[var(--cta)]"
+              id="filtro-orgao"
+              name="orgao"
+              defaultValue={currentOrgao}
+              className="field"
             >
               <option value="">Todos os órgãos</option>
               {orgaos.map((o) => (
@@ -53,15 +75,16 @@ export function Filtros({ orgaos, onFiltrosChange }: FiltrosProps) {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[var(--soft)] mb-1">
+            <label htmlFor="filtro-status" className={labelClass}>
               Status
             </label>
             <select
-              value={filtros.status}
-              onChange={(e) => setFiltros({ ...filtros, status: e.target.value })}
-              className="w-full px-3 py-2 bg-bg border border-[var(--soft)] rounded text-[var(--text)] focus:outline-none focus:border-[var(--cta)]"
+              id="filtro-status"
+              name="status"
+              defaultValue={currentStatus}
+              className="field"
             >
-              <option value="">Padrão (Aberto + Sem prazo)</option>
+              <option value="">Aberto + Sem prazo</option>
               <option value="ABERTO">Aberto</option>
               <option value="ENCERRADO">Encerrado</option>
               <option value="SEM_PRAZO">Sem prazo informado</option>
@@ -70,10 +93,21 @@ export function Filtros({ orgaos, onFiltrosChange }: FiltrosProps) {
 
           <div className="flex items-end">
             <BotaoCTA type="submit" className="w-full">
-              Filtrar
+              Aplicar filtros
             </BotaoCTA>
           </div>
         </div>
+
+        {temFiltroAtivo && (
+          <div className="mt-4 flex justify-end">
+            <Link
+              href="/editais"
+              className="text-xs font-medium text-soft transition-colors hover:text-primary"
+            >
+              Limpar filtros
+            </Link>
+          </div>
+        )}
       </form>
     </div>
   )

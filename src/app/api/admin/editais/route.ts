@@ -37,7 +37,7 @@ export const GET = comAuthAdmin(async (req: Request): Promise<Response> => {
 
     const resultado = editais.map((e) => ({
       ...e,
-      requisitos: e.requisitos ? JSON.parse(e.requisitos) : [],
+      requisitos: e.requisitos ?? [],
     }))
 
     return NextResponse.json(resultado)

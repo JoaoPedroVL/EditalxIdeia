@@ -8,6 +8,7 @@ interface InputProps {
   error?: string
   placeholder?: string
   list?: string
+  maxLength?: number
 }
 
 export function Input({
@@ -20,15 +21,24 @@ export function Input({
   error,
   placeholder,
   list,
+  maxLength,
 }: InputProps) {
   return (
     <div className="mb-4">
       <label
         htmlFor={id}
-        className="block text-sm font-medium text-[var(--text)] mb-1"
+        className="mb-1.5 block text-sm font-medium text-text"
       >
-        {label}{required && ' <span class="text-[var(--cta)]" aria-hidden="true">*</span>'}
-        {required && <span className="sr-only"> obrigatório</span>}
+        {label}
+        {required && (
+          <>
+            {' '}
+            <span className="text-error" aria-hidden="true">
+              *
+            </span>
+            <span className="sr-only"> obrigatório</span>
+          </>
+        )}
       </label>
       <input
         id={id}
@@ -38,13 +48,14 @@ export function Input({
         required={required}
         placeholder={placeholder}
         list={list}
+        maxLength={maxLength}
         aria-invalid={error ? 'true' : 'false'}
         aria-required={required}
         aria-describedby={error ? `${id}-error` : undefined}
-        className="w-full px-3 py-2 bg-surface border border-[var(--soft)] rounded text-[var(--text)] focus:outline-none focus:border-[var(--cta)] focus:ring-1 focus:ring-[var(--cta)] transition-all disabled:bg-[var(--bg)] disabled:text-[var(--soft)]"
+        className={`field ${error ? 'border-error/70' : ''}`}
       />
       {error && (
-        <p id={`${id}-error`} className="mt-1 text-xs text-[var(--cta)]" role="alert">
+        <p id={`${id}-error`} className="mt-1.5 text-xs text-error" role="alert">
           {error}
         </p>
       )}

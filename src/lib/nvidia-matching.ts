@@ -288,7 +288,7 @@ export async function executarMatchingParaIdeia(
       objeto: edital.objeto,
       resumo: edital.resumo ?? undefined,
       publicoAlvo: edital.publicoAlvo,
-      requisitos: edital.requisitos ? JSON.parse(edital.requisitos) : [],
+      requisitos: edital.requisitos ?? [],
       tipoEdital: edital.tipoEdital ?? undefined,
       valorTexto: edital.valorTexto ?? undefined,
       prazoTexto: edital.prazoTexto ?? undefined,
@@ -309,7 +309,7 @@ export async function executarMatchingParaIdeia(
           nota: avaliacao.nota,
           classificacao: avaliacao.classificacao,
           justificativa: avaliacao.justificativa,
-          pontosAConfirmar: JSON.stringify(avaliacao.pontosAConfirmar),
+          pontosAConfirmar: avaliacao.pontosAConfirmar,
         },
       })
     } else {
@@ -320,7 +320,7 @@ export async function executarMatchingParaIdeia(
           nota: avaliacao.nota,
           classificacao: avaliacao.classificacao,
           justificativa: avaliacao.justificativa,
-          pontosAConfirmar: JSON.stringify(avaliacao.pontosAConfirmar),
+          pontosAConfirmar: avaliacao.pontosAConfirmar,
         },
       })
     }

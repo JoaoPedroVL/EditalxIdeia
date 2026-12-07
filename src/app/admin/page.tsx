@@ -1,4 +1,4 @@
-import { Header } from '@/components/Header'
+﻿import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { BotaoCTA } from '@/components/BotaoCTA'
 
@@ -101,22 +101,25 @@ export default async function AdminPage({
     <div className="flex flex-col min-h-screen">
       <Header />
 
-      <main className="flex-1 pt-24 pb-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-8">
+      <main className="flex-1 pb-12 pt-32">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex items-center justify-between gap-4">
             <div>
-              <h1 className="font-serif text-3xl mb-2">Painel Admin</h1>
-              <p className="text-[var(--soft)] text-sm">
+              <span className="eyebrow">Área restrita</span>
+              <h1 className="mt-3 font-serif text-3xl font-semibold text-ink">
+                Painel Admin
+              </h1>
+              <p className="mt-1 text-sm text-soft">
                 Gestão de ideias, editais, matches e e-mails
               </p>
             </div>
-            <BotaoCTA href="/admin/logout" className="w-auto bg-surface border border-[var(--soft)] text-[var(--soft)] hover:bg-[var(--soft)] hover:text-[var(--bg)]">
+            <BotaoCTA href="/admin/logout" variant="secondary" className="w-auto">
               Sair
             </BotaoCTA>
           </div>
 
           {/* Tabs */}
-          <div className="flex gap-4 mb-8 border-b border-surface pb-4">
+          <div className="flex gap-4 mb-8 border-b border-line pb-4">
             {tabs.map((t) => (
               <a
                 key={t.key}
@@ -137,7 +140,7 @@ export default async function AdminPage({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-surface">
+                  <tr className="border-b border-line">
                     <th className="py-3 text-[var(--soft)] text-xs uppercase">ID</th>
                     <th className="py-3 text-[var(--soft)] text-xs uppercase">Título</th>
                     <th className="py-3 text-[var(--soft)] text-xs uppercase">Tipo</th>
@@ -156,7 +159,7 @@ export default async function AdminPage({
                     </tr>
                   ) : (
                     ideias.map((i) => (
-                      <tr key={i.id} className="border-b border-surface/50">
+                      <tr key={i.id} className="border-b border-line/70">
                         <td className="py-3 text-[var(--text)] text-sm">{i.id}</td>
                         <td className="py-3 text-[var(--text)] text-sm">{i.titulo}</td>
                         <td className="py-3 text-[var(--soft)] text-sm">{i.tipoProponente}</td>
@@ -180,7 +183,7 @@ export default async function AdminPage({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-surface">
+                  <tr className="border-b border-line">
                     <th className="py-3 text-[var(--soft)] text-xs uppercase">ID</th>
                     <th className="py-3 text-[var(--soft)] text-xs uppercase">Título</th>
                     <th className="py-3 text-[var(--soft)] text-xs uppercase">Órgão</th>
@@ -198,7 +201,7 @@ export default async function AdminPage({
                     </tr>
                   ) : (
                     editais.map((e) => (
-                      <tr key={e.id} className="border-b border-surface/50">
+                      <tr key={e.id} className="border-b border-line/70">
                         <td className="py-3 text-[var(--text)] text-sm">{e.id}</td>
                         <td className="py-3 text-[var(--text)] text-sm">{e.titulo}</td>
                         <td className="py-3 text-[var(--soft)] text-sm">{e.orgao}</td>
@@ -219,7 +222,7 @@ export default async function AdminPage({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-surface">
+                  <tr className="border-b border-line">
                     <th className="py-3 text-[var(--soft)] text-xs uppercase">Ideia ID</th>
                     <th className="py-3 text-[var(--soft)] text-xs uppercase">Edital ID</th>
                     <th className="py-3 text-[var(--soft)] text-xs uppercase">Nota</th>
@@ -236,7 +239,7 @@ export default async function AdminPage({
                     </tr>
                   ) : (
                     matches.map((m) => (
-                      <tr key={`${m.ideiaId}-${m.editalId}`} className="border-b border-surface/50">
+                      <tr key={`${m.ideiaId}-${m.editalId}`} className="border-b border-line/70">
                         <td className="py-3 text-[var(--text)] text-sm">{m.ideiaId}</td>
                         <td className="py-3 text-[var(--text)] text-sm">{m.editalId}</td>
                         <td className="py-3 text-[var(--text)] text-sm">{m.nota}</td>
@@ -256,7 +259,7 @@ export default async function AdminPage({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-surface">
+                  <tr className="border-b border-line">
                     <th className="py-3 text-[var(--soft)] text-xs uppercase">Match ID</th>
                     <th className="py-3 text-[var(--soft)] text-xs uppercase">Assunto</th>
                     <th className="py-3 text-[var(--soft)] text-xs uppercase">Enviado em</th>
@@ -271,7 +274,7 @@ export default async function AdminPage({
                     </tr>
                   ) : (
                     emails.map((e) => (
-                      <tr key={e.id} className="border-b border-surface/50">
+                      <tr key={e.id} className="border-b border-line/70">
                         <td className="py-3 text-[var(--text)] text-sm">{e.matchId}</td>
                         <td className="py-3 text-[var(--soft)] text-sm text-xs line-clamp-1">
                           {e.assunto}

@@ -39,7 +39,7 @@ async function sincronizarEdital(e: any): Promise<{ criado: boolean }> {
     objeto: e.objeto ?? '',
     publicoAlvo: e.publico_alvo ?? '',
     resumo: e.resumo ?? null,
-    requisitos: JSON.stringify(requisitos),
+    requisitos: requisitos,
     tipoEdital: e.tipo_edital ?? '',
     coletadoEm: dataColeta,
     analisadoEm: dataAnalise,

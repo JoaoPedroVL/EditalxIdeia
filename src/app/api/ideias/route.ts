@@ -3,6 +3,12 @@ import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
 import { executarMatchingParaIdeia } from '@/lib/nvidia-matching'
 import { enviarEmailMatch } from '@/lib/resend-email'
+import {
+  rateLimit,
+  RATE_LIMITS,
+  createRateLimitHeaders,
+  obterIP,
+} from '@/lib/rate-limiter'
 
 /**
  * Esquema de validação da criação de ideia (contrato da Entrega 2, ajustado Entrega 4).
@@ -39,6 +45,16 @@ export const runtime = 'nodejs'
 
 export async function POST(req: Request): Promise<Response> {
   try {
+    // Rate limit: 5 requisições por hora por IP
+    const ip = obterIP(req.headers)
+    const rl = await rateLimit(ip, RATE_LIMITS.cadastrarIdeia)
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: 'Muitas tentativas. Tente novamente mais tarde.' },
+        { status: 429, headers: createRateLimitHeaders(rl) },
+      )
+    }
+
     const body = await req.json()
 
     const parse = ideiaSchema.safeParse(body)
@@ -188,7 +204,7 @@ export async function POST(req: Request): Promise<Response> {
         totalMatches: matchesComEmail.length,
         matchesComEmail: matchesComEmail.filter((m) => m.emailEnviado).length,
       },
-      { status: 201 },
+      { status: 201, headers: createRateLimitHeaders(rl) },
     )
   } catch (err: any) {
     return NextResponse.json({ error: 'Erro ao criar ideia' }, { status: 500 })

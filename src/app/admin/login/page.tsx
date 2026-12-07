@@ -44,13 +44,19 @@ export default function AdminLogin() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-1 pt-20 pb-12">
-        <div className="max-w-md mx-auto px-4 sm:px-6 lg:px-8">
+      <main id="main-content" className="flex-1 pb-20 pt-32">
+        <div className="mx-auto max-w-md px-4 sm:px-6 lg:px-8">
           <div className="card-surface p-10">
-            <h1 className="font-serif text-2xl mb-8 text-center">Admin - Login</h1>
+            <span className="eyebrow eyebrow-dot">Área restrita</span>
+            <h1 className="mt-3 mb-8 font-serif text-2xl font-semibold text-ink">
+              Login administrativo
+            </h1>
 
             {error && (
-              <div className="mb-6 p-4 bg-[var(--cta)]/10 border border-[var(--cta)]/30 text-[var(--cta)] rounded text-sm">
+              <div
+                role="alert"
+                className="mb-6 rounded-lg border border-error/25 bg-[#FBEEEC] p-4 text-sm text-error"
+              >
                 {error}
               </div>
             )}

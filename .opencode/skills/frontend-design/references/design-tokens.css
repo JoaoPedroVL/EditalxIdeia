@@ -1,0 +1,311 @@
+/* ============================================================
+   Design tokens — Institutional Light / Editorial SaaS
+   Copie para o globals.css e ajuste os nomes ao projeto.
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* Base */
+    --bg: #faf9f5;
+    --surface: #ffffff;
+    --surface-2: #f2f1eb;
+    --ink: #0d1f18;
+    --text: #1b2a23;
+    --soft: #5f6c65;
+    --line: #e4e2d8;
+    --line-strong: #cfccc0;
+
+    /* Marca */
+    --primary: #0e3b2e;
+    --primary-hover: #082a20;
+    --cta: #0e3b2e;
+    --cta-hover: #082a20;
+    --accent: #a9551f;
+
+    /* Semânticas */
+    --success: #1f6b4a;
+    --warning: #a35a12;
+    --error: #a3342a;
+    --info: #2b5d8a;
+
+    /* Tonal backgrounds (status, alerts) */
+    --success-soft: #e9f2ec;
+    --success-line: #c8e0d1;
+    --success-text: #0d5a39;
+    --warning-soft: #fbf0e3;
+    --warning-line: #efdac1;
+    --warning-text: #8a4a15;
+    --error-soft: #fbeeec;
+    --error-line: #e8c4bf;
+
+    /* Radius / shadow */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-card: 0 1px 2px rgba(13, 31, 24, 0.04);
+    --shadow-hover: 0 18px 45px -28px rgba(13, 31, 24, 0.45);
+  }
+
+  body {
+    background-color: var(--bg);
+    background-image: radial-gradient(
+      1100px 520px at 50% -12%,
+      rgba(14, 59, 46, 0.055),
+      transparent 62%
+    );
+    background-repeat: no-repeat;
+    color: var(--text);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display), Georgia, 'Times New Roman', serif;
+    color: var(--ink);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    font-optical-sizing: auto;
+  }
+
+  h1 {
+    font-size: 2.75rem;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  h2 { font-size: 2rem; font-weight: 600; }
+  h3 { font-size: 1.4rem; font-weight: 600; }
+  h4 { font-size: 1.15rem; font-weight: 600; }
+
+  ::selection {
+    background-color: rgba(14, 59, 46, 0.16);
+    color: var(--ink);
+  }
+
+  a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.2s ease, opacity 0.2s ease;
+  }
+
+  a:hover { color: var(--primary-hover); }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* ---------- Botões ---------- */
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--cta);
+    color: #ffffff;
+    border: 1px solid transparent;
+    padding: 0.78rem 1.4rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    box-shadow: 0 1px 2px rgba(8, 42, 32, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    text-decoration: none;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .btn-cta:hover:not(:disabled) {
+    background-color: var(--cta-hover);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -12px rgba(8, 42, 32, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .btn-cta:active:not(:disabled) { transform: translateY(0); }
+  .btn-cta:disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    padding: 0.78rem 1.4rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    text-decoration: none;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--surface-2);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* ---------- Cards ---------- */
+  .card-surface {
+    background-color: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .card-hover:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  /* ---------- Eyebrow / label ---------- */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+
+  .eyebrow-dot::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: var(--primary);
+    flex-shrink: 0;
+  }
+
+  /* ---------- Form fields ---------- */
+  .field {
+    width: 100%;
+    background-color: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.8rem;
+    color: var(--text);
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .field::placeholder { color: #98a19b; }
+  .field:hover { border-color: #b9b5a6; }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(14, 59, 46, 0.1);
+  }
+
+  .field:disabled {
+    background-color: var(--surface-2);
+    color: var(--soft);
+  }
+
+  /* ---------- Hero grid ---------- */
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgba(14, 59, 46, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(14, 59, 46, 0.055) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 78%);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 78%);
+  }
+
+  /* ---------- Status pills ---------- */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 9999px;
+    border: 1px solid var(--line);
+    padding: 0.25rem 0.625rem;
+    font-size: 0.68rem;
+    font-weight: 500;
+    background-color: var(--surface-2);
+    color: var(--soft);
+  }
+
+  .pill-success {
+    background-color: var(--success-soft);
+    border-color: var(--success-line);
+    color: var(--success-text);
+  }
+
+  .pill-warning {
+    background-color: var(--warning-soft);
+    border-color: var(--warning-line);
+    color: var(--warning-text);
+  }
+
+  .pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: currentColor;
+    flex-shrink: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ============================================================
+   Tailwind config correspondente (theme.extend)
+   ============================================================
+   colors: {
+     bg: '#FAF9F5',
+     surface: '#FFFFFF',
+     surface2: '#F2F1EB',
+     ink: '#0D1F18',
+     text: '#1B2A23',
+     soft: '#5F6C65',
+     line: '#E4E2D8',
+     primary: '#0E3B2E',
+     cta: '#0E3B2E',
+     accent: '#A9551F',
+     success: '#1F6B4A',
+     warning: '#A35A12',
+     error: '#A3342A',
+     info: '#2B5D8A',
+   },
+   fontFamily: {
+     serif: ['var(--font-display)', 'Georgia', 'serif'],
+     sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+     mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+   }
+*/

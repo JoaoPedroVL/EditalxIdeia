@@ -1,9 +1,8 @@
+import Link from 'next/link'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { CardEdital } from '@/components/CardEdital'
-import { SeloStatus } from '@/components/SeloStatus'
 import { Filtros } from '@/components/Filtros'
-import { BotaoCTA } from '@/components/BotaoCTA'
 
 interface EditaisPageProps {
   searchParams: { orgao?: string; q?: string; status?: string }
@@ -35,10 +34,10 @@ export default async function EditaisPage({
     if (res.ok) {
       editais = await res.json()
     } else {
-      error = 'Erro ao carregar editais'
+      error = 'Não foi possível carregar os editais.'
     }
   } catch {
-    error = 'Erro ao conectar com o servidor'
+    error = 'Não foi possível conectar com o servidor.'
   } finally {
     loading = false
   }
@@ -52,66 +51,69 @@ export default async function EditaisPage({
   )
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <Header />
 
-      <main className="flex-1 pt-24 pb-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <h1 className="font-serif text-3xl mb-2">Editais</h1>
-            <p className="text-[var(--soft)]">
-              Vitrine de editais de fomento abertos. Encerrados ficam ocultos por
-              padrão.
+      <main id="main-content" className="flex-1 pb-20 pt-32">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <span className="eyebrow eyebrow-dot">Vitrine de oportunidades</span>
+            <h1 className="mt-4 font-serif text-4xl font-semibold text-ink md:text-5xl">
+              Editais de fomento
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-soft">
+              Oportunidades abertas para projetos da comunidade. Editais
+              encerrados ficam ocultos por padrão.
             </p>
           </div>
 
-          {/* Filtros */}
-          <Filtros
-            orgaos={orgaos}
-            onFiltrosChange={(filtros) => {
-              const params = new URLSearchParams()
-              if (filtros.orgao) params.set('orgao', filtros.orgao)
-              if (filtros.q) params.set('q', filtros.q)
-              if (filtros.status) params.set('status', filtros.status)
-              window.location.href = `/editais?${params.toString()}`
-            }}
-          />
+          <div className="mt-10">
+            <Filtros orgaos={orgaos} />
+          </div>
 
           {/* Conteúdo */}
           {loading ? (
             <div className="card-surface p-12 text-center">
-              <p className="text-[var(--soft)] animate-pulse">
-                Carregando editais...
-              </p>
+              <p className="m-0 animate-pulse text-soft">Carregando editais...</p>
             </div>
           ) : error ? (
             <div className="card-surface p-12 text-center">
-              <p className="text-[var(--cta)]">{error}</p>
-              <BotaoCTA
-                onClick={() => window.location.reload()}
-                className="mt-4"
-              >
+              <h2 className="font-serif text-xl text-ink">Algo deu errado</h2>
+              <p className="mt-2 text-sm text-soft">{error}</p>
+              <Link href="/editais" className="btn-cta mt-6">
                 Tentar novamente
-              </BotaoCTA>
+              </Link>
             </div>
           ) : editaisVisiveis.length === 0 ? (
             <div className="card-surface p-12 text-center">
-              <h3 className="font-serif text-xl mb-2">
+              <h2 className="font-serif text-xl text-ink">
                 Nenhum edital encontrado
-              </h3>
-              <p className="text-[var(--soft)] text-sm mb-4">
+              </h2>
+              <p className="mt-2 text-sm text-soft">
                 Tente ajustar os filtros ou volte mais tarde.
               </p>
-              <BotaoCTA href="/" className="w-auto">
+              <Link href="/" className="btn-secondary mt-6">
                 Voltar ao início
-              </BotaoCTA>
+              </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {editaisVisiveis.map((e) => (
-                <CardEdital key={e.id} edital={e} />
-              ))}
-            </div>
+            <>
+              <div className="mb-6 flex items-center justify-between border-b border-line pb-4">
+                <p className="m-0 text-sm text-soft">
+                  <span className="font-semibold text-ink">
+                    {editaisVisiveis.length}
+                  </span>{' '}
+                  {editaisVisiveis.length === 1
+                    ? 'edital disponível'
+                    : 'editais disponíveis'}
+                </p>
+              </div>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {editaisVisiveis.map((e) => (
+                  <CardEdital key={e.id} edital={e} />
+                ))}
+              </div>
+            </>
           )}
         </div>
       </main>
