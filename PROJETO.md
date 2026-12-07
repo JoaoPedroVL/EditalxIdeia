@@ -35,7 +35,7 @@ Problemas conhecidos: prazos em texto livre e vários editais já vencidos.
 - `--bg` #0A0F14 — fundo geral
 - `--surface` #0F3D3E — cards
 - `--primary` #2E6F73 — links e detalhes
-- `--soft` #7F8A9B — links e detalhes secundários
+- `--soft` #4a5854 — links e detalhes secundários
 - `--text` #EADCC8 — texto principal
 - `--cta` #C6601F — botão principal (texto #0A0F14, nunca creme sobre laranja)
 
