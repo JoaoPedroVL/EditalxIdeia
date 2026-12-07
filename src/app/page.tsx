@@ -201,10 +201,7 @@ export default async function Home() {
                   os editais com maior afinidade com o seu projeto.
                 </p>
               </div>
-              <Link
-                href="/cadastrar-ideia"
-                className="btn-cta flex-shrink-0 bg-white text-primary hover:bg-surface2 hover:text-primary"
-              >
+              <BotaoCTA href="/cadastrar-ideia" className="flex-shrink-0">
                 Cadastrar minha ideia
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path
@@ -215,7 +212,7 @@ export default async function Home() {
                     strokeLinejoin="round"
                   />
                 </svg>
-              </Link>
+              </BotaoCTA>
             </div>
           </div>
         </section>

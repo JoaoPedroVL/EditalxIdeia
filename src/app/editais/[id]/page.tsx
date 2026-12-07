@@ -227,7 +227,7 @@ export default async function EditalDetail({ params }: EditalDetailProps) {
                   </svg>
                 </a>
               )}
-              <BotaoCTA href="/cadastrar-ideia" variant="secondary">
+              <BotaoCTA href="/cadastrar-ideia">
                 Tenho uma ideia para este edital
               </BotaoCTA>
             </div>

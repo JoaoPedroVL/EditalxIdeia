@@ -5,7 +5,7 @@ interface SeloStatusProps {
 const statusMap: Record<string, { label: string; className: string; dot: string }> = {
   ABERTO: {
     label: 'Aberto',
-    className: 'bg-[#E9F2EC] text-[#0D5A39] border-[#C8E0D1]',
+    className: 'bg-[#F0F7F4] text-[#0D5A39] border-[#C8E0D1]',
     dot: 'bg-[#178A56]',
   },
   ENCERRADO: {
