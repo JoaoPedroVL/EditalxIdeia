@@ -123,9 +123,9 @@
 |------|-----------|----------|
 | 07/12/2026 | Skill Impeccable integrada | Criado `.opencode/skills/impeccable/SKILL.md` com 24 comandos (critique, audit, polish, etc.) e detetor de slop com 62 regras. Criado `.opencode/commands/impeccable.md` com guia de uso. |
 
-## @design — Sistemas de design pré-definidos
+## @frontend-design — Interfaces web de produção (estilo SaaS institucional)
 
 | Data | Atividade | Detalhes |
 |------|-----------|----------|
-| 07/12/2026 | Skill Awesome Design Skills integrada | Criado `.opencode/skills/awesome-design-skills/SKILL.md` com referência às 67 skills do registro. Criado `.opencode/skills/index.json` com mapeamento de slugs. |
+| 07/12/2026 | Skill Frontend Design integrada | Criado `.opencode/skills/frontend-design/SKILL.md` com princípios de design editorial, tokens CSS, componentes (header, botões, cards, badges, formulários, footer), copywriting PT-BR e QA visual obrigatório. |
 

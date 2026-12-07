@@ -118,12 +118,21 @@ O projeto utiliza skills de design externas integradas ao `.opencode/skills/`:
 - **Registro:** 67 skills de design (Glassmorphism, Minimal, Material, Brutalism, etc.)
 - **Agente:** @design
 
+### Frontend Design (estilo SaaS institucional)
+- **Fonte:** https://github.com/pbakaus/impeccable (dentro do repo impeccable)
+- **Licença:** Apache 2.0
+- **Arquivo:** `.opencode/skills/frontend-design/SKILL.md`
+- **Referências:** `design-tokens.css`, `component-recipes.md`, `portable-prompt.md`, `visual-qa.md`
+- **Princípios:** tese estética antes do código, contraste com contenção, tipografia faz 70% do trabalho, bordas antes de sombras, espaço em branco é hierarquia, conteúdo real, estados importam, acessibilidade não é opcional
+- **Agente:** @frontend-design
+
 ### Agentes de design adicionais
 
 | Agente | Modelo | Função |
 |--------|--------|--------|
 | @impeccable | nemotron-3-ultra-550b-a55b | Revisor de design e qualidade de interface (critique, audit, polish) |
 | @design | nemotron-3-ultra-550b-a55b | Sistemas de design pré-definidos e identidade visual |
+| @frontend-design | nemotron-3-ultra-550b-a55b | Interfaces web de produção com estética séria e editorial (SaaS institucional) |
 
 
 **Ponto chave:** validar 3 deals-piloto reais (termo de intermediação assinado + retainer pago) antes de investir no front público completo. O back-end existente serve ao topo do funil (cadastro + matching + triagem); o fluxo comercial é humano (gestor de dealflow qualifica, estrutura e acompanha).

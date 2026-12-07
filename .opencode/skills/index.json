@@ -14,5 +14,13 @@
     "skillPath": ".opencode/skills/awesome-design-skills/SKILL.md",
     "description": "Registro curado de 67 skills de design (Glassmorphism, Minimal, Material, Brutalism, etc.) para agentes de IA.",
     "license": "MIT"
+  },
+  "frontend-design": {
+    "slug": "frontend-design",
+    "name": "Frontend Design",
+    "source": "https://github.com/pbakaus/impeccable",
+    "skillPath": ".opencode/skills/frontend-design/SKILL.md",
+    "description": "Projete, redesenhe ou refine interfaces web de produção com estética séria e editorial (estilo SaaS institucional). Landing pages, dashboards, formulários, revisão de cores/tipografia, responsividade, acessibilidade e QA visual.",
+    "license": "Apache 2.0"
   }
 }
